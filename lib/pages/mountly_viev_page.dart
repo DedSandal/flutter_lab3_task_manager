@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class MonthlyView extends StatelessWidget {
-  const MonthlyView({super.key});
+class MountlyVievPage extends StatelessWidget {
+  const MountlyVievPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +26,6 @@ class MonthlyView extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 34,
                       fontWeight: FontWeight.w800,
-                      fontFamily: 'DM Sans', 
                       color: Color(0xFF21262C),
                       letterSpacing: -1, // Кастомний трекінг для досягнення ефекту щільного заголовка
                     ),
@@ -38,7 +37,6 @@ class MonthlyView extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 20, 
                       fontWeight: FontWeight.w700, 
-                      fontFamily: 'DM Sans', 
                       color: Color(0xFF21262C)
                     ),
                   ),
@@ -49,7 +47,6 @@ class MonthlyView extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 20, 
                       fontWeight: FontWeight.w500, 
-                      fontFamily: 'DM Sans', 
                       color: Color(0xFF21262C)
                     ),
                   ),
@@ -66,7 +63,6 @@ class MonthlyView extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 20, 
                       fontWeight: FontWeight.w500, 
-                      fontFamily: 'DM Sans', 
                       color: Color(0xFF21262C)
                     ),
                   ),
@@ -86,7 +82,10 @@ class MonthlyView extends StatelessWidget {
       
       // Імплементація стандартного патерну Call-to-Action
       floatingActionButton: FloatingActionButton(
-        onPressed: () {}, 
+        onPressed: () {
+          // АРХІТЕКТУРНЕ РІШЕННЯ: Перехід до створення завдання
+          Navigator.pushNamed(context, '/newTask');
+        }, 
         backgroundColor: const Color(0xFF21262C),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
         child: const Icon(Icons.add, color: Colors.white, size: 30),
@@ -114,7 +113,10 @@ class MonthlyView extends StatelessWidget {
                 children: [
                   IconButton(
                     icon: const Icon(Icons.menu, color: Colors.white, size: 28),
-                    onPressed: () {},
+                    onPressed: () {
+                      // АРХІТЕКТУРНЕ РІШЕННЯ: Повернення на головний екран
+                      Navigator.pop(context);
+                    },
                   ),
                   
                   // Кастомний перемикач (Toggle Switch) реалізований через комбінацію Container та InkWell
@@ -136,20 +138,21 @@ class MonthlyView extends StatelessWidget {
                             style: TextStyle(
                               color: Color(0xFF21262C), 
                               fontWeight: FontWeight.bold,
-                              fontFamily: 'DM Sans', 
                             )
                           ),
                         ),
                         InkWell(
-                          onTap: () {},
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-                            child: const Text(
+                          onTap: () {
+                            // АРХІТЕКТУРНЕ РІШЕННЯ: Заміна поточного екрана (Місяць) на новий (Тиждень)
+                            Navigator.pushReplacementNamed(context, '/weekly');
+                          },
+                          child: const Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                            child: Text(
                               'Week', 
                               style: TextStyle(
                                 color: Colors.white, 
                                 fontWeight: FontWeight.bold,
-                                fontFamily: 'DM Sans', 
                               )
                             ),
                           ),
@@ -177,7 +180,6 @@ class MonthlyView extends StatelessWidget {
                       color: Colors.white70, 
                       fontSize: 14, 
                       fontWeight: FontWeight.bold,
-                      fontFamily: 'DM Sans', 
                     ),
                   );
                 }).toList(),
@@ -234,7 +236,6 @@ class MonthlyView extends StatelessWidget {
                 color: isSelected ? const Color(0xFF21262C) : Colors.white,
                 fontSize: 16,
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                fontFamily: 'DM Sans', 
               ),
             ),
           ),
@@ -263,7 +264,6 @@ class MonthlyView extends StatelessWidget {
                 fontSize: 18,
                 color: Color(0xFF21262C),
                 fontWeight: FontWeight.w400,
-                fontFamily: 'DM Sans', 
               ),
             ),
           ),

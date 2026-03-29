@@ -21,7 +21,10 @@ class HomeTask extends StatelessWidget {
               children: [
                 IconButton(
                   icon: const Icon(Icons.notes, size: 30, color: Color(0xFF21262C)),
-                  onPressed: () {}, 
+                  onPressed: () {
+                    // АРХІТЕКТУРНЕ РІШЕННЯ: Повернення до попереднього екрана (HomeNewTask)
+                    Navigator.pop(context);
+                  }, 
                 ),
                 const Text(
                   'Edit task',
@@ -29,7 +32,6 @@ class HomeTask extends StatelessWidget {
                     fontSize: 32, 
                     fontWeight: FontWeight.w800, 
                     color: Color(0xFF21262C),
-                    fontFamily: 'DM Sans'
                   ),
                 ),
                 IconButton(
@@ -55,7 +57,7 @@ class HomeTask extends StatelessWidget {
                   // Секція конфігурації пріоритетності завдання (Priority Selection)
                   const Text(
                     'Priority', 
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, fontFamily: 'DM Sans')
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)
                   ),
                   const SizedBox(height: 12),
                   Row(
@@ -74,7 +76,7 @@ class HomeTask extends StatelessWidget {
                   // Модуль налаштування періодичності (Recurrence Settings)
                   const Text(
                     'Repeat every', 
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, fontFamily: 'DM Sans')
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)
                   ),
                   const SizedBox(height: 12),
                   Row(
@@ -86,18 +88,18 @@ class HomeTask extends StatelessWidget {
                   ),
 
                   const SizedBox(height: 25),
-                  
+
                   // Блок функціональних тригерів для додавання вкладень та локації
                   _buildActionRow('Add attachment', Icons.add_circle_outline),
                   _buildActionRow('Add location', Icons.location_on_outlined),
-                  
+
                   // Перемикач стану (Toggle) для активації циклічних задач
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       const Text(
                         'Make habit', 
-                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600, fontFamily: 'DM Sans')
+                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600)
                       ),
                       IconButton(
                         icon: const Icon(Icons.toggle_on, size: 40, color: Color(0xFF21262C)),
@@ -149,7 +151,7 @@ class HomeTask extends StatelessWidget {
                   SizedBox(width: 5),
                   Text(
                     'Details', 
-                    style: TextStyle(fontWeight: FontWeight.bold, fontFamily: 'DM Sans')
+                    style: TextStyle(fontWeight: FontWeight.bold)
                   ),
                 ],
               ),
@@ -161,7 +163,11 @@ class HomeTask extends StatelessWidget {
           // Основна кнопка збереження даних (Primary CTA Button)
           MyButton(
             text: 'Save task', 
-            onTap: () { print('Task saved!'); }, 
+            onTap: () { 
+              // АРХІТЕКТУРНЕ РІШЕННЯ: Збереження задачі та безпечний перехід
+              // Очищаємо стек маршрутизації докорінно і переходимо на головний хаб.
+              Navigator.pushNamedAndRemoveUntil(context, '/home', (route) => false);
+            }, 
             width: 120
           ),
         ],
@@ -176,7 +182,7 @@ class HomeTask extends StatelessWidget {
       children: [
         Text(
           title, 
-          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600, fontFamily: 'DM Sans')
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600)
         ),
         IconButton(
           icon: Icon(icon, color: const Color(0xFF21262C), size: 28),

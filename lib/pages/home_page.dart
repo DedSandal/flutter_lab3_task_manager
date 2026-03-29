@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-// Імпорт абстрагованого компонента для списку завдань (підтримка принципу модульності коду)
 import '../components/task_item.dart';
 import '../components/my_button.dart';
 import '../components/my_input.dart';
@@ -17,25 +16,32 @@ class HomePage extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: const Color(0xFFF5F5F5),
         elevation: 0, // Видалення тіні для досягнення ефекту концепції "Flat Design"
+        
+        // Кнопка навігаційного меню (Drawer icon)
         leading: IconButton(
           icon: const Icon(Icons.menu, color: Color(0xFF21262C)),
-          onPressed: () { print('Menu open'); },
+          onPressed: () { 
+            // АРХІТЕКТУРНЕ РІШЕННЯ: Перехід до модуля керування теками/скриньками
+            Navigator.pushNamed(context, '/mailboxes'); 
+          },
         ),
         title: const Text(
           'Tasks',
-          // Глобальне застосування фірмової типографіки відповідно до дизайн-системи проєкту
           style: TextStyle(
             color: Color(0xFF21262C),
             fontSize: 28,
             fontWeight: FontWeight.bold,
-            fontFamily: 'DM Sans',
           ),
         ),
         centerTitle: true,
         actions: [
+          // Кнопка доступу до календарного модуля
           IconButton(
             icon: const Icon(Icons.calendar_today_outlined, color: Color(0xFF21262C)),
-            onPressed: () { print('Calendar options'); },
+            onPressed: () { 
+              // АРХІТЕКТУРНЕ РІШЕННЯ: Перехід до тижневого подання (Weekly View)
+              Navigator.pushNamed(context, '/weekly'); 
+            },
           ),
         ],
       ),
@@ -52,7 +58,6 @@ class HomePage extends StatelessWidget {
               style: TextStyle(
                 fontSize: 20, 
                 fontWeight: FontWeight.bold,
-                fontFamily: 'DM Sans', 
                 color: Color(0xFF21262C),
               )
             ),
@@ -78,7 +83,6 @@ class HomePage extends StatelessWidget {
               style: TextStyle(
                 fontSize: 20, 
                 fontWeight: FontWeight.bold,
-                fontFamily: 'DM Sans', 
                 color: Color(0xFF21262C),
               )
             ),
@@ -104,7 +108,10 @@ class HomePage extends StatelessWidget {
       // Інтеграція плаваючої кнопки (FAB) як основного заклику до дії (Call to Action)
       floatingActionButton: FloatingActionButton(
         backgroundColor: const Color(0xFF21262C),
-        onPressed: () { print('New task click'); },
+        onPressed: () { 
+          // АРХІТЕКТУРНЕ РІШЕННЯ: Виклик інтерфейсу створення нового завдання
+          Navigator.pushNamed(context, '/newTask'); 
+        },
         child: const Icon(Icons.add, color: Colors.white, size: 30),
       ),
     );

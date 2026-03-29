@@ -1,7 +1,37 @@
 import 'package:flutter/material.dart';
 
-class SplashScreen extends StatelessWidget {
+// 1. Архітектурний рефакторинг: зміна типу віджета на StatefulWidget
+// Це необхідно для отримання доступу до методів життєвого циклу (Lifecycle hooks),
+// зокрема initState(), який ініціює таймер завантаження.
+class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
+
+  @override
+  State<SplashScreen> createState() => _SplashScreenState();
+}
+
+class _SplashScreenState extends State<SplashScreen> {
+  @override
+  void initState() {
+    super.initState();
+    // Запуск асинхронної операції переходу відразу після монтування віджета в дерево
+    _navigateToLogin();
+  }
+
+  // 2. Імплементація асинхронної функції маршрутизації
+  Future<void> _navigateToLogin() async {
+    // Штучна затримка потоку виконання (Timer) для демонстрації брендингу
+    await Future.delayed(const Duration(seconds: 3));
+
+    // Валідація стану монтування (Best Practice).
+    // Запобігає витоку пам'яті (Memory Leak), якщо користувач згорнув додаток до завершення таймера.
+    if (!mounted) return;
+
+    // 3. Безпечна навігація із заміною екрана (Replacement Routing).
+    // Використання pushReplacementNamed видаляє SplashScreen зі стеку навігації,
+    // унеможливлюючи повернення на цей екран системною кнопкою "Назад".
+    Navigator.pushReplacementNamed(context, '/login');
+  }
 
   @override
   Widget build(BuildContext context) {

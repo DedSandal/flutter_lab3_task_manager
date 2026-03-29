@@ -40,13 +40,20 @@ class LoginPage extends StatelessWidget {
               // Блок основних цільових дій (Call to Action)
               MyButton(
                 text: 'Log In',
-                onTap: () { print('Log In Clicked'); },
+                onTap: () { 
+                  // АРХІТЕКТУРНЕ РІШЕННЯ: Безпечний перехід на головний екран.
+                  // Очищаємо стек навігації, щоб користувач не міг повернутися до авторизації кнопкою "Назад".
+                  Navigator.pushNamedAndRemoveUntil(context, '/home', (route) => false); 
+                },
                 width: 207,
               ),
               const SizedBox(height: 27),
               MyButton(
                 text: 'Sign up',
-                onTap: () { print('Sign Up Clicked'); },
+                onTap: () { 
+                  // Стандартний перехід на екран реєстрації з можливістю повернутися
+                  Navigator.pushNamed(context, '/register'); 
+                },
                 width: 207,
               ),
 
@@ -69,7 +76,9 @@ class LoginPage extends StatelessWidget {
               const SizedBox(height: 30),
               
               // Вбудована (Inline) текстова навігація
-              _buildTextButton('Don’t have an account? Sign Up'),
+              _buildTextButton('Don’t have an account? Sign Up', () {
+                Navigator.pushNamed(context, '/register');
+              }),
             ],
           ),
         ),
@@ -80,8 +89,6 @@ class LoginPage extends StatelessWidget {
   // --- Допоміжні методи (Local Component Builders) ---
 
   // Метод для генерації міток полів форми (Label Factory).
-  // Використовує Align для примусового вирівнювання по лівому краю 
-  // в умовах батьківського контейнера з CrossAxisAlignment.center.
   Widget _buildLabel(String text) {
     return Align(
       alignment: Alignment.centerLeft,
@@ -100,7 +107,6 @@ class LoginPage extends StatelessWidget {
   Widget _buildSocialButton(IconData icon) {
     return InkWell(
       onTap: () {},
-      // Обмеження Material-анімації натискання круглою формою (CircleBorder)
       customBorder: const CircleBorder(),
       child: Container(
         width: 45,
@@ -114,10 +120,10 @@ class LoginPage extends StatelessWidget {
     );
   }
 
-  // Метод для створення текстових гіперпосилань
-  Widget _buildTextButton(String text) {
+  // Метод для створення текстових гіперпосилань (додано підтримку динамічної дії onTap)
+  Widget _buildTextButton(String text, VoidCallback onTap) {
     return InkWell(
-      onTap: () {},
+      onTap: onTap,
       child: Padding(
         // Збільшення сенсорної зони (Touch Target) для зручності користувачів
         padding: const EdgeInsets.all(8.0),

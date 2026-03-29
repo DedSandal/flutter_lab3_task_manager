@@ -20,14 +20,16 @@ class HomeNewTask extends StatelessWidget {
               children: [
                 IconButton(
                   icon: const Icon(Icons.menu, size: 30, color: Color(0xFF21262C)),
-                  onPressed: () {}, 
+                  onPressed: () {
+                    // АРХІТЕКТУРНЕ РІШЕННЯ: Відміна створення задачі
+                    Navigator.pop(context);
+                  }, 
                 ),
                 const Text(
                   'Tasks',
                   style: TextStyle(
                     fontSize: 32,
                     fontWeight: FontWeight.w700,
-                    fontFamily: 'DM Sans',
                     color: Color(0xFF21262C),
                   ),
                 ),
@@ -50,7 +52,7 @@ class HomeNewTask extends StatelessWidget {
                   const Text('Today', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w500, color: Color(0xFF21262C))),
                   const SizedBox(height: 10),
                   
-                  // Виклик методу-генератора для імплементації підходу DRY (Don't Repeat Yourself)
+                  // Виклик методу-генератора для імплементації підходу DRY
                   _buildTaskItem('Watch 1 design masterclass', '18h30', const Color(0xFFFA3E23), false),
                   _buildTaskItem('Feed the cat', '20h30', const Color(0xFFFBD242), false),
                   
@@ -138,14 +140,24 @@ class HomeNewTask extends StatelessWidget {
                     // Блок додаткових налаштувань завдання
                     IconButton(icon: const Icon(Icons.access_time, color: Colors.white), onPressed: () {}),
                     IconButton(icon: const Icon(Icons.sell_outlined, color: Colors.white), onPressed: () {}),
-                    IconButton(icon: const Icon(Icons.more_horiz, color: Colors.white), onPressed: () {}),
+                    
+                    IconButton(
+                      icon: const Icon(Icons.more_horiz, color: Colors.white), 
+                      onPressed: () {
+                        // АРХІТЕКТУРНЕ РІШЕННЯ: Перехід до розширеного редагування
+                        Navigator.pushNamed(context, '/task');
+                      }
+                    ),
                     
                     const Spacer(), // Динамічний відступ для вирівнювання елементів по краях
                     
                     // Використання кастомного компонента з дотриманням єдиної дизайн-системи
                     MyButton(
                       text: 'Save task',
-                      onTap: () {},
+                      onTap: () {
+                        // АРХІТЕКТУРНЕ РІШЕННЯ: Збереження задачі та повернення на головну
+                        Navigator.pushNamedAndRemoveUntil(context, '/home', (route) => false);
+                      },
                       width: 120,
                     ),
                   ],
@@ -188,7 +200,6 @@ class HomeNewTask extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w400,
-                    fontFamily: 'DM Sans',
                     color: const Color(0xFF21262C),
                     decoration: isDone ? TextDecoration.lineThrough : null, // Візуалізація стану "виконано"
                   ),
@@ -200,7 +211,6 @@ class HomeNewTask extends StatelessWidget {
                     style: const TextStyle(
                       fontSize: 18,
                       color: Color(0xFFCDCDCD),
-                      fontFamily: 'DM Sans',
                     ),
                   ),
                 ],

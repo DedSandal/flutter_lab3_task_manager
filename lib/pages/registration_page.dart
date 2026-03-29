@@ -48,14 +48,17 @@ class RegistrationPage extends StatelessWidget {
                     const Text(
                       'By continuing, you agree to Terms and Policy', 
                       textAlign: TextAlign.center,
-                      style: TextStyle(fontFamily: 'DM Sans'),
                     ),
                     const SizedBox(height: 25),
 
                     // Інтеграція інкапсульованого компонента головної дії
                     MyButton(
                       text: 'Sign up', 
-                      onTap: () { print('Click Signup'); },
+                      onTap: () { 
+                        // АРХІТЕКТУРНЕ РІШЕННЯ: Безпечний перехід після реєстрації.
+                        // Користувач потрапляє на HomePage, а історія екранів (вкл. сторінку логіну) очищається.
+                        Navigator.pushNamedAndRemoveUntil(context, '/home', (route) => false); 
+                      },
                       width: 200,
                     ),
                     
@@ -68,17 +71,18 @@ class RegistrationPage extends StatelessWidget {
                       children: [
                         const Text(
                           'Already have an account? ',
-                          style: TextStyle(fontFamily: 'DM Sans'),
                         ),
                         InkWell(
-                          onTap: () { print('Go to Login'); },
+                          onTap: () { 
+                            // Метод pop() закриває поточний віджет і повертає користувача на попередній екран у стеку (Login Page).
+                            Navigator.pop(context); 
+                          },
                           child: const Text(
                             'Log In',
                             style: TextStyle(
                               color: Colors.blue, 
                               decoration: TextDecoration.underline,
                               fontWeight: FontWeight.bold,
-                              fontFamily: 'DM Sans', 
                             ),
                           ),
                         ),
@@ -103,7 +107,6 @@ class RegistrationPage extends StatelessWidget {
         t, 
         style: const TextStyle(
           fontWeight: FontWeight.w500,
-          fontFamily: 'DM Sans', 
         ),
       ),
     );

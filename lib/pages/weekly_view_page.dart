@@ -31,54 +31,61 @@ class WeeklyViewPage extends StatelessWidget {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      // Виклик локального фабричного методу для рендерингу іконок
-                      _myIconButton(Icons.menu),
+                      // Виклик локального фабричного методу для рендерингу іконок.
+                      // Передаємо функцію pop() для повернення на HomePage.
+                      _myIconButton(Icons.menu, () {
+                        Navigator.pop(context);
+                      }),
                       
                       // Кастомний UI-контролер (Toggle Switch) для перемикання режимів відображення
-                      InkWell(
-                        onTap: () {},
-                        child: Container(
-                          width: 120, height: 38,
-                          decoration: BoxDecoration(
-                            border: Border.all(color: Colors.white, width: 1.5),
-                            borderRadius: BorderRadius.circular(15),
-                          ),
-                          child: Row(
-                            children: [
-                              const Expanded(
-                                child: Center(
+                      Container(
+                        width: 120, height: 38,
+                        decoration: BoxDecoration(
+                          border: Border.all(color: Colors.white, width: 1.5),
+                          borderRadius: BorderRadius.circular(15),
+                        ),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: InkWell(
+                                // АРХІТЕКТУРНЕ РІШЕННЯ: Використання pushReplacementNamed.
+                                // Це замінює поточний екран (Тиждень) на новий (Місяць) у стеку навігації,
+                                // запобігаючи переповненню пам'яті при частому перемиканні режимів.
+                                onTap: () {
+                                  Navigator.pushReplacementNamed(context, '/monthly');
+                                },
+                                borderRadius: BorderRadius.circular(15),
+                                child: const Center(
                                   child: Text(
                                     'Month', 
                                     style: TextStyle(
                                       color: Colors.white, 
                                       fontSize: 11, 
-                                      fontFamily: 'DM Sans',
                                     )
                                   )
                                 )
                               ),
-                              // Активний стан перемикача з інверсією кольорів
-                              Container(
-                                width: 56, height: 34, margin: const EdgeInsets.only(right: 2),
-                                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10)),
-                                child: const Center(
-                                  child: Text(
-                                    'Week', 
-                                    style: TextStyle(
-                                      color: Color(0xFF21262C), 
-                                      fontSize: 11, 
-                                      fontWeight: FontWeight.bold, 
-                                      fontFamily: 'DM Sans',
-                                    )
+                            ),
+                            // Активний стан перемикача з інверсією кольорів (Week)
+                            Container(
+                              width: 56, height: 34, margin: const EdgeInsets.only(right: 2),
+                              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10)),
+                              child: const Center(
+                                child: Text(
+                                  'Week', 
+                                  style: TextStyle(
+                                    color: Color(0xFF21262C), 
+                                    fontSize: 11, 
+                                    fontWeight: FontWeight.bold, 
                                   )
-                                ),
+                                )
                               ),
-                            ],
-                          ),
+                            ),
+                          ],
                         ),
                       ),
 
-                      _myIconButton(Icons.search),
+                      _myIconButton(Icons.search, () { print('Search clicked'); }),
                     ],
                   ),
                 ),
@@ -119,7 +126,6 @@ class WeeklyViewPage extends StatelessWidget {
                       color: Color(0xFF21262C), 
                       fontSize: 30, 
                       fontWeight: FontWeight.bold, 
-                      fontFamily: 'DM Sans',
                     )
                   ),
                   const SizedBox(height: 20),
@@ -128,7 +134,6 @@ class WeeklyViewPage extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 18, 
                       fontWeight: FontWeight.bold, 
-                      fontFamily: 'DM Sans',
                     )
                   ),
                   const SizedBox(height: 20),
@@ -143,7 +148,6 @@ class WeeklyViewPage extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 18, 
                       fontWeight: FontWeight.w500, 
-                      fontFamily: 'DM Sans',
                     )
                   ),
                   const SizedBox(height: 16),
@@ -160,23 +164,25 @@ class WeeklyViewPage extends StatelessWidget {
       // Плаваюча кнопка (FAB) для швидкого додавання нового об'єкта
       floatingActionButton: FloatingActionButton(
         backgroundColor: const Color(0xFF21262C),
-        onPressed: () {},
+        onPressed: () {
+          Navigator.pushNamed(context, '/newTask');
+        },
         child: const Icon(Icons.add, color: Colors.white),
       ),
     );
   }
 
   // Локальний генератор для інтерактивних іконок хедера
-  Widget _myIconButton(IconData icon) {
+  // Додано підтримку функції зворотного виклику (Callback) для динамічної дії.
+  Widget _myIconButton(IconData icon, VoidCallback onTap) {
     return InkWell(
-      onTap: () {},
+      onTap: onTap,
       borderRadius: BorderRadius.circular(20),
       child: Padding(padding: const EdgeInsets.all(8.0), child: Icon(icon, color: Colors.white)),
     );
   }
 
   // Допоміжний метод для генерації дня у тижневому календарі.
-  // Приймає булевий параметр 'active' для динамічної зміни стилів (State Management pattern).
   Widget _myCalendarDay(String day, String date, bool active) {
     return InkWell(
       onTap: () {},
@@ -195,7 +201,6 @@ class WeeklyViewPage extends StatelessWidget {
               style: TextStyle(
                 color: active ? Colors.black : Colors.white, // Динамічний колір тексту
                 fontSize: 12, 
-                fontFamily: 'DM Sans',
               )
             ),
             Text(
@@ -204,7 +209,6 @@ class WeeklyViewPage extends StatelessWidget {
                 color: active ? Colors.black : Colors.white, 
                 fontSize: 16, 
                 fontWeight: FontWeight.bold, 
-                fontFamily: 'DM Sans',
               )
             ),
           ],

@@ -6,7 +6,7 @@ class MailboxesPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Ініціалізація головного каркасу екрана з використанням SafeArea 
-    // для запобігання перекриттю контенту системними елементами інтерфейсу (статус-бар, вирізи).
+    // для запобігання перекриттю контенту системними елементами інтерфейсу.
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
@@ -21,7 +21,11 @@ class MailboxesPage extends StatelessWidget {
                 children: [
                   IconButton(
                     icon: const Icon(Icons.close, color: Color(0xFF21262C), size: 28),
-                    onPressed: () { print('Close clicked'); },
+                    onPressed: () { 
+                      // АРХІТЕКТУРНЕ РІШЕННЯ: Закриття поточного екрана.
+                      // Метод pop() видаляє цей екран зі стеку навігації, повертаючи користувача на HomePage.
+                      Navigator.pop(context); 
+                    },
                   ),
                   _myBlackButton(Icons.local_offer_outlined, 'Manage', 110),
                 ],
@@ -83,7 +87,6 @@ class MailboxesPage extends StatelessWidget {
   }
 
   // Інкапсуляція логіки побудови кастомної кнопки з іконкою.
-  // Використання віджета Ink для коректної обробки візуального відгуку (Ripple Effect) на темному фоні.
   Widget _myBlackButton(IconData icon, String text, double width) {
     return InkWell(
       onTap: () { print('Action: $text'); },
@@ -106,7 +109,6 @@ class MailboxesPage extends StatelessWidget {
                 color: Colors.white, 
                 fontSize: 14, 
                 fontWeight: FontWeight.bold,
-                fontFamily: 'DM Sans',
               ),
             ),
           ],
@@ -132,7 +134,6 @@ class MailboxesPage extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 24, 
                 fontWeight: FontWeight.w700, 
-                fontFamily: 'DM Sans',
                 color: Color(0xFF21262C)
               ),
             ),
@@ -161,7 +162,6 @@ class MailboxesPage extends StatelessWidget {
               style: const TextStyle(
                 fontSize: 20, 
                 fontWeight: FontWeight.w500, 
-                fontFamily: 'DM Sans',
                 color: Color(0xFF21262C)
               ),
             ),
